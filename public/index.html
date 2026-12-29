@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f2">
+    <meta name="description" content="OmniTutor AI bilan mavzuni o‘rganing va bilimlaringizni sinab ko‘ring.">
+    <title>OmniTutor AI — o‘rganish osonroq</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="OmniTutor bosh sahifa">
+        <span class="brand-mark" aria-hidden="true">o</span>
+        <span>omnitutor<span class="brand-ai">.ai</span></span>
+      </a>
+      <div class="topbar-note"><span class="online-dot"></span> Sizning shaxsiy AI ustozingiz</div>
+      <a class="topbar-link" href="#how-it-works">Qanday ishlaydi <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="sparkle" aria-hidden="true">✳</span> BILIM OLISHNING YANGI USULI</div>
+          <h1 id="hero-title">O‘rganish endi<br> <span>osonroq.</span></h1>
+          <p class="hero-description">Mavzuni tanlang. Shaxsiy AI ustozingiz sizga mos test tuzadi, javoblaringizni tushuntiradi.</p>
+          <div class="trust-row"><span class="avatar-stack" aria-hidden="true"><i>J</i><i>M</i><i>A</i></span><span>Minglab o‘quvchilar bilan birga o‘rganing</span></div>
+        </div>
+
+        <div class="study-card" id="quiz-panel">
+          <div class="card-heading">
+            <div class="card-icon" aria-hidden="true">✳</div>
+            <div><h2>Bugun nimani o‘rganamiz?</h2><p>Mavzuni yozing, qolganini bizga qo‘ying.</p></div>
+            <span class="card-spark" aria-hidden="true">✦</span>
+          </div>
+          <form id="quiz-form">
+            <label class="field-label" for="topic">MAVZU</label>
+            <div class="topic-input-wrap">
+              <span class="input-icon" aria-hidden="true">⌕</span>
+              <input id="topic" name="topic" maxlength="120" placeholder="Masalan, fotosintez..." autocomplete="off" required>
+              <button class="clear-topic" type="button" aria-label="Mavzuni tozalash" hidden>×</button>
+            </div>
+            <div class="field-row">
+              <label class="field-group">
+                <span class="field-label">SINF DARAJASI</span>
+                <select id="grade" name="grade">
+                  <option value="">Tanlanmagan</option>
+                  <option value="5">5-sinf</option><option value="6">6-sinf</option>
+                  <option value="7">7-sinf</option><option value="8" selected>8-sinf</option>
+                  <option value="9">9-sinf</option><option value="10">10-sinf</option>
+                  <option value="11">11-sinf</option><option value="12">12-sinf</option>
+                </select>
+              </label>
+              <label class="field-group">
+                <span class="field-label">TEST TILI</span>
+                <select id="language" name="language">
+                  <option value="O‘zbek">O‘zbekcha</option>
+                  <option value="English">English</option>
+                  <option value="Русский">Русский</option>
+                </select>
+              </label>
+            </div>
+            <div class="quiz-length" role="group" aria-label="Savollar soni">
+              <span class="field-label">SAVOLLAR</span>
+              <div class="segmented-control">
+                <label><input type="radio" name="count" value="3" checked><span>3 ta</span></label>
+                <label><input type="radio" name="count" value="5"><span>5 ta</span></label>
+                <label><input type="radio" name="count" value="7"><span>7 ta</span></label>
+                <label><input type="radio" name="count" value="10"><span>10 ta</span></label>
+              </div>
+            </div>
+            <button class="primary-button" id="start-button" type="submit">
+              <span>Testni boshlash</span><span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="demo-button" id="demo-button" type="button">Demo testni sinab ko‘rish <span aria-hidden="true">→</span></button>
+            <p class="ai-note">AI javoblari xato qilishi mumkin — muhim ma’lumotlarni tekshirib oling.</p>
+            <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="quiz-view" id="quiz-view" hidden>
+            <div class="quiz-topline"><span id="quiz-topic"></span><button class="text-button" id="new-quiz" type="button">Yangi test</button></div>
+            <div class="progress-track"><span id="progress-bar"></span></div>
+            <div class="question-meta"><span id="question-count"></span><span id="score-count"></span></div>
+            <h3 id="question-text"></h3>
+            <div class="answer-list" id="answer-list"></div>
+            <div class="answer-feedback" id="answer-feedback" role="status" aria-live="polite" hidden></div>
+            <button class="primary-button next-button" id="next-button" type="button" hidden><span>Keyingi savol</span><span class="button-arrow" aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="features" id="how-it-works" aria-label="OmniTutor imkoniyatlari">
+        <article class="feature">
+          <span class="feature-icon icon-purple" aria-hidden="true">✳</span>
+          <div><h3>Sizga mos test</h3><p>Mavzu va sinfingizga mos savollar bir zumda tayyor.</p></div>
+        </article>
+        <article class="feature">
+          <span class="feature-icon icon-green" aria-hidden="true">↗</span>
+          <div><h3>Xatodan o‘rganing</h3><p>Har bir noto‘g‘ri javobdan keyin aniq tushuntirish oling.</p></div>
+        </article>
+        <article class="feature">
+          <span class="feature-icon icon-yellow" aria-hidden="true">◎</span>
+          <div><h3>O‘z tilingizda</h3><p>O‘zbek, ingliz yoki rus tilida bilimni sinab ko‘ring.</p></div>
+        </article>
+      </section>
+
+      <footer><span class="footer-brand">omnitutor.ai</span><span>Har bir savol — yangi imkoniyat.</span><span class="footer-status"><i></i> Birga o‘rganamiz</span></footer>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
